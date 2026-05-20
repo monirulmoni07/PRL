@@ -1,0 +1,58 @@
+# Problem 1
+
+graph = {
+    'S': [('A',4), ('B',3)],
+    'A': [('C',2), ('E',6)],
+    'B': [('D',4), ('E',5)],
+    'C': [('F',3)],
+    'D': [('F',2)],
+    'E': [('F',7)],
+    'F': [('G',1)]
+}
+
+h = {'S':12,'A':8,'B':6,'C':5,'D':3,'E':9,'F':2,'G':0}
+
+path = ['S']
+cost = 0
+node = 'S'
+
+while node != 'G':
+    next_node = min(graph[node], key=lambda x: x[1] + h[x[0]])
+    path.append(next_node[0])
+    cost += next_node[1]
+    node = next_node[0]
+
+print("Path:", " -> ".join(path))
+print("Cost:", cost)
+
+
+
+
+
+
+
+
+
+# Problem 2
+
+graph = {
+    'A': [('B',2), ('E',3)],
+    'B': [('C',1), ('G',9)],
+    'E': [('D',6)],
+    'D': [('G',1)]
+}
+
+h = {'A':11,'B':6,'C':99,'D':1,'E':7,'G':0}
+
+path = ['A']
+cost = 0
+node = 'A'
+
+while node != 'G':
+    next_node = min(graph[node], key=lambda x: x[1] + h[x[0]])
+    path.append(next_node[0])
+    cost += next_node[1]
+    node = next_node[0]
+
+print("Path:", " -> ".join(path))
+print("Cost:", cost)
